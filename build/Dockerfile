@@ -9,8 +9,8 @@
 # only a label; the digest decides. Update tag and digest together: get the
 # digest with `docker buildx imagetools inspect <image>:<tag>` ("Digest:" line).
 # Checked 2026-11-04.
-ARG OPENWEBUI_IMAGE=ghcr.io/open-webui/open-webui:v0.13.4-slim@sha256:0c4439e78c24c85e3e7a41936771d3b02f0df38daf28a086cd83ca74804f7676
-ARG OLLAMA_IMAGE=ollama/ollama:0.40.17@sha256:ccc42bcd3d5fcf7ab0d532b300382154e1a4da56fc666bdb313b78ebdd912754
+ARG OPENWEBUI_IMAGE=ghcr.io/open-webui/open-webui:v0.14.3-slim@sha256:89dc128359c27d7380dc6096b03a53d3a5e9740289e859086b25acd1a3762b47
+ARG OLLAMA_IMAGE=ollama/ollama:0.40.24@sha256:f9a92abdf334d4b28a0f4549ba42b155382ed8cfb154e9a88411daa61fad8c60
 
 ########## Ollama, processor only
 # The upstream image is about 5 GB, nearly all of it graphics-card libraries
@@ -81,7 +81,7 @@ RUN set -eux; \
     chmod 755 /usr/local/bin/avado-start /usr/local/bin/avado-ollama; \
     mkdir -p /run/avado/https; : > /run/avado/https/https.conf; \
     nginx -t; \
-    /usr/local/bin/ollama --version 2>&1 | grep -q "0.40.17"; \
+    /usr/local/bin/ollama --version 2>&1 | grep -q "0.40.24"; \
     test -f /opt/avado/setup/public/index.html; \
     test -x /opt/avado/voice/bin/wyoming-faster-whisper; \
     ! test -e /opt/avado/setup/tests
